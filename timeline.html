@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The year in consensus stories, 2026</title><meta name="description" content="A story is drawn once it has been told in 3 of 4 consecutive weeks; a single quiet week does not end it."><style>:root { --page: #0d1013; --ink: #eef2f5; --ink-2: #b6bfc8;
+  --muted: #7f8993; --line: rgba(255,255,255,0.09); --surface: #151a1e;
+  --wash: rgba(255,255,255,0.06); --accent: #002b36; --ticker: #268bd2;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { background: var(--page); color: var(--ink-2); margin: 0; font-family: var(--sans); }
+body { padding-inline: 20px; padding-block: 28px 56px; }
+main { max-width: 1180px; margin: 0 auto; }
+/* The header is the fund pages' (dbmf-tracker's templates), rule for rule, so the
+   four monitors read as one set: the Monitors row, then eyebrow, accent ticker and
+   title on the left and the as-of on the right. Only the theme differs, this page
+   being dark on the app's own colours. */
+.navs { margin-bottom: 14px; }
+nav.sites { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12.5px; }
+nav.sites a { color: var(--ink-2); text-decoration: none; padding: 3px 9px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap; }
+nav.sites a:hover { background: var(--wash); color: var(--ink); }
+nav.sites a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--line); background: var(--surface); }
+nav.sites a:focus-visible { outline: 2px solid var(--ticker); outline-offset: 1px; }
+nav.sites .div { width: 1px; height: 14px; background: var(--line); margin: 0 3px; }
+nav.sites .home { margin-left: auto; }
+nav.sites .new { margin-left: 5px; padding: 0 5px; border-radius: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 1px; color: #fff; background: var(--ticker); }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+/* The fund pages' body sets 14px/1.5 and their header inherits it; here only the header
+   takes it, so the cards keep their own text metrics while the eyebrow and title land
+   on the same pixels as theirs. */
+nav.sites, header.top { line-height: 1.5; }
+.eyebrow { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { color: var(--ink); margin: 2px 0 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+h1 .tk { font-family: var(--mono); font-weight: 600; color: var(--ticker); }
+.asof { color: var(--ink-2); font-size: 13px; text-align: right; }
+.asof b { color: var(--ink); font-weight: 600; }
+.asof a { color: var(--ink-2); text-decoration-color: var(--line); text-underline-offset: 3px; }
+.asof a:hover { text-decoration-color: currentColor; }
+/* On a phone the menu is one row that scrolls sideways (it wrapped to three rows above
+   the title, 2026-12-26), with the current page brought into view by site_nav's
+   script and each edge faded where more of the row lies beyond it. */
+@property --nav-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --nav-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes nav-fade-start { to { --nav-fade-start: 2rem; } }
+@keyframes nav-fade-end { from { --nav-fade-end: 2rem; } }
+@media (max-width: 600px) {
+  nav.sites { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 2rem; }
+  nav.sites::-webkit-scrollbar { display: none; }
+  nav.sites a { flex: none; padding: 7px 10px; }
+  @supports (animation-timeline: scroll()) {
+    nav.sites {
+      mask: linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--nav-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--nav-fade-end) 100% no-repeat no-clip;
+      animation: nav-fade-start linear both, nav-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 2rem, calc(100% - 2rem) 100%;
+    }
+  }
+}
+/* The "?" that closes the menu opens a list of what each page is. It replaced the entries'
+   title attributes as the place a reader finds that, since a phone and a keyboard never
+   show a title. A click or tap opens it everywhere (popovertarget), hover and focus too
+   where interestfor is native; it sits under the "?" where anchor positioning exists and
+   is the browser's centered popover elsewhere. On a phone the "?" stays at the row's
+   right edge while the row scrolls under it. */
+nav.sites .navhelp { flex: none; width: 22px; height: 22px; padding: 0; margin-left: 4px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink-2); font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1; cursor: pointer; anchor-name: --nav-help; }
+nav.sites .navhelp:hover, nav.sites .navhelp[aria-expanded="true"] { color: var(--ink); border-color: var(--ink-2); }
+nav.sites .navhelp:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
+.navtip { max-width: min(330px, calc(100vw - 24px)); padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 12.5px; line-height: 1.45; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.navtip:not([popover]) { display: none; }
+.navtip dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+.navtip dt { font-weight: 600; white-space: nowrap; }
+.navtip dd { margin: 0; color: var(--ink-2); }
+@supports (position-area: block-end) {
+  .navtip { position-anchor: --nav-help; inset: auto; margin: 6px 0; position-area: block-end span-inline-start; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
+}
+@media (max-width: 600px) {
+  nav.sites .navhelp { position: sticky; right: 0; z-index: 1; width: 34px; height: 33px; margin-left: 6px; border-radius: 6px; font-size: 13px; }
+  @supports (animation-timeline: scroll()) { nav.sites { mask-position: 0 0, 0 0, right 40px top 0; } }
+}
+@media (max-width: 600px) { nav.sites .home { margin-left: 0; } nav.sites .div { display: none; } .asof { text-align: left; } .card { padding: 10px 6px; } }
+/* The readings strip: label and percentile badge, value, gauge, tier line, context,
+   date. The tier (sentiment.percentile_tier) sets --tone: warm toward the history's
+   highs, cool toward its lows, none in between; filled past 90 and 10, outlined past
+   80 and 20. Values and words stay in the ink tokens. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tile { --tone: var(--muted); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.tile.tier-top, .tile.tier-high { --tone: #e3a33b; }
+.tile.tier-bottom, .tile.tier-low { --tone: #6fb0e0; }
+.tile:not(.tier-mid) { border-left-color: var(--tone); }
+.tile .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tile .label { font-size: 0.8rem; color: var(--ink-2); }
+.tile .rank { font-size: 0.8rem; font-weight: 600; line-height: 1.3; white-space: nowrap; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink-2); }
+.tile .rank small { font-size: 0.7rem; font-weight: 500; }
+.tile.tier-high .rank, .tile.tier-low .rank { border-color: var(--tone); color: var(--tone); }
+.tile.tier-top .rank, .tile.tier-bottom .rank { background: var(--tone); border-color: var(--tone); color: var(--page); }
+.tile .value { font-size: 1.75rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.tile .gauge { position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.12); margin: 8px 5px 6px; }
+.tile .gauge::after { content: ""; position: absolute; left: 50%; top: -3px; width: 1px; height: 10px; background: var(--muted); }
+.tile .gauge i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: var(--tone); box-shadow: 0 0 0 2px var(--surface); z-index: 1; }
+.tile.tier-mid .gauge i { background: var(--ink-2); }
+.tile .tier { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.tile:not(.tier-mid) .tier { color: var(--tone); }
+.tile .ctx { font-size: 0.82rem; color: var(--ink-2); }
+.tile .state { font-weight: 600; color: var(--ink); }
+.tile .foot { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tile { padding: 8px 12px; }
+  .tile .value { font-size: 1.5rem; }
+}
+.lookback, .pick { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; margin-bottom: 14px; }
+.lookback button, .pick button { background: var(--accent); color: var(--ink); border: 1px solid transparent; border-radius: 3px;
+  font-size: 10px; padding: 2px 8px; cursor: pointer; }
+.lookback button[aria-pressed="true"], .pick button[aria-pressed="true"] { border-color: var(--ink); }
+.switches { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; margin: 2px 0 8px; }
+.switches > span { display: flex; align-items: center; gap: 6px; }
+.switches button { background: var(--accent); color: var(--ink); border: 1px solid transparent; border-radius: 3px;
+  font-size: 10px; padding: 2px 8px; cursor: pointer; }
+.switches button[aria-pressed="true"] { border-color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; }
+.card h2 { color: var(--ink); font-size: 0.95rem; font-weight: 400; margin: 0 0 3px; }
+/* The subtitle and its "How to read this" share one line while the help is closed
+   (2026-11-12, 17px back on every card); opened, the help drops to its own line. */
+.card .sub { font-size: 0.8rem; display: inline; margin-right: 10px; }
+.card .how { font-size: 0.8rem; display: inline-block; margin: 0 0 6px; }
+.card .how[open] { display: block; margin-top: 2px; }
+.card .how summary { cursor: pointer; width: fit-content; color: var(--ink); }
+.card .how p { margin: 4px 0 0; }
+
+.card h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+.card .lede { font-size: 0.85rem; margin: 0 0 10px; }
+.card.bottom { border-left: 3px solid var(--ticker); }
+.card.mid { border-left: 3px solid var(--muted); }
+.card.mid > p { font-size: 0.9rem; color: var(--ink); margin: 0 0 8px; }
+.card.mid p.quiet { color: var(--ink-2); }
+.card.mid p.hold { color: var(--ink-2); margin: 8px 0 0; }
+.card.mid p.hold b { color: var(--ink); }
+.card.mid p.note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+.card.bottom p { color: var(--ink); font-size: 1rem; line-height: 1.55; margin: 0; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: .04em; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.k { color: var(--ink); font-weight: 600; }
+td.pos, .pos { color: #5fb37a; }
+td.neg, .neg { color: #e0705f; }
+.note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+ul { margin: 8px 0 0; padding-left: 20px; font-size: 0.88rem; line-height: 1.5; }
+li b { color: var(--ink); }
+.camps { columns: 340px; column-gap: 12px; }
+.camp { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+  break-inside: avoid; margin: 0 0 12px; }
+.card.bottom p.note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; line-height: 1.4; }
+.note a { color: var(--ink-2); }
+.camp h3 { color: var(--ink); font-size: 0.92rem; margin: 0 0 4px; }
+.camp .more, .tile .more { font-size: 0.82rem; margin: 8px 0 0; }
+.camp .more a, .tile .more a { color: var(--ticker); text-decoration: none; }
+.lean { font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-left: 6px; }
+div.weeks { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: -4px 0 12px; }
+div.weeks label { color: var(--muted); }
+div.weeks select { background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; font: inherit; }
+div.weeks select:focus-visible { outline: 2px solid var(--ticker); outline-offset: 1px; }
+div.weeks noscript p { margin: 0; }
+div.weeks a { color: var(--ink-2); }
+.asof a.mail { color: var(--ticker); text-decoration: none; }
+.asof a.mail:hover { text-decoration: underline; }
+button.pdf { margin-left: auto; background: var(--surface); color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font: inherit;
+  cursor: pointer; }
+button.pdf:hover { color: var(--ink); border-color: var(--muted); }
+button.pdf:focus-visible { outline: 2px solid var(--ticker); outline-offset: 1px; }
+nav.jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px;
+  align-items: center; padding: 8px 0; margin: 2px 0 10px; background: var(--page);
+  border-bottom: 1px solid var(--line); font-size: 0.82rem; }
+nav.jump span { color: var(--muted); margin-right: 4px; text-transform: uppercase;
+  letter-spacing: .05em; font-size: 0.7rem; }
+nav.jump a { color: var(--ink-2); text-decoration: none; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 11px; white-space: nowrap; }
+nav.jump a:hover, nav.jump a:focus-visible { color: var(--ink); border-color: var(--muted); }
+nav.jump a.yr { margin-left: auto; border-color: transparent; color: var(--ticker); }
+nav.jump a.yr2 { border-color: transparent; color: var(--ticker); }
+nav.jump a.yr:hover, nav.jump a.yr2:hover { text-decoration: underline; }
+[id] { scroll-margin-top: 56px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+h2.divider { display: flex; align-items: center; gap: 12px; margin: 26px 0 12px;
+  font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .08em; }
+h2.divider::before, h2.divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* Agreement: one stacked bar per asset. */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 12px;
+  align-items: start; }
+td.ag { min-width: 150px; }
+td.ag .am { font-weight: 600; color: var(--ink); }
+td.ag .am.pos { color: #5fb37a; } td.ag .am.neg { color: #e0705f; }
+table.score tr.thin { opacity: 0.55; }
+table.score th { color: var(--ink); border-bottom: 1px solid var(--muted); }
+.nt { color: var(--muted); }
+details.fold.how { border-top: 0; padding: 2px 0 0; }
+details.fold.how summary { font-size: 0.78rem; color: var(--muted); }
+details.fold.how ul { font-size: 0.78rem; color: var(--ink-2); margin: 6px 0 0; }
+i.nd { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%;
+  margin-right: 2px; vertical-align: -1px; }
+.fedline { font-size: 0.85rem; color: var(--ink-2); margin: 10px 0 0; }
+.fedline b { color: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.tile .tn { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.tile .tr { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin: 4px 0; }
+.tile .tr.pos { color: #5fb37a; } .tile .tr.neg { color: #e0705f; }
+.tile .tt { font-size: 0.8rem; color: var(--ink-2); line-height: 1.4; }
+td a { color: var(--ink); }
+/* Ags: the fund cell's line runs from the 3-year low to the 3-year high. */
+table.ags td { line-height: 1.45; }
+table.ags td small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--ink-2); }
+table.ags td.fu { min-width: 190px; }
+table.ags td.ans { min-width: 280px; }
+table.ags td.ans summary { cursor: pointer; color: var(--ink); }
+table.ags p.an { margin: 5px 0 0; }
+table.ags p.an i.nd { margin-right: 6px; }
+table.ags p.an b { color: var(--ink); font-weight: 600; }
+table.ags td.fu b { color: var(--ink); font-weight: 600; }
+.rng { display: block; position: relative; height: 2px; margin: 9px 4px 6px; background: var(--muted); }
+.rng i { position: absolute; top: -4px; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: var(--ink); }
+table.ags td.fu small.ends { display: flex; justify-content: space-between; color: var(--muted); }
+i.pos { background: #5fb37a; } i.neg { background: #e0705f; } i.neu { background: #7f8993; }
+.legend { font-size: 0.75rem; color: var(--muted); margin: 8px 0 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 8px; vertical-align: -1px; }
+.legend i:first-child { margin-left: 0; }
+/* Diverging: one row per source, bar from the centre line. */
+.div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+.div .dc:only-child { grid-column: 1 / -1; }
+.div .dg { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .05em; margin: 10px 0 2px; }
+.div .dr { display: grid; grid-template-columns: minmax(120px, 42%) 1fr 26px; gap: 8px; align-items: center; font-size: 0.8rem; margin: 2px 0; }
+.div .dn { display: flex; align-items: center; min-width: 0; color: var(--ink-2); }
+.div .dn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.div .track { position: relative; height: 10px; }
+.div .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.div .track i { position: absolute; top: 0; height: 100%; border-radius: 2px; }
+.div .track i.dot { width: 8px; height: 8px; top: 1px; margin-left: -4px; border-radius: 50%; }
+.div .track i.hollow { background: transparent !important; border: 1.5px solid currentColor;
+  box-sizing: border-box; }
+.div .track i.pos.hollow { color: #5fb37a; }
+.div .track i.neg.hollow { color: #e0705f; }
+.div .track i.neu.hollow { color: var(--muted); }
+em.hl { font-style: normal; font-size: 0.66rem; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 3px; padding: 0 4px; margin-left: 6px; white-space: nowrap; flex: none; }
+i.hk { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  border: 1.5px solid var(--muted); vertical-align: -1px; }
+.div .dv { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.div .axis .track { height: 14px; }
+.div .axis .track::before { display: none; }
+.div .axis b { position: absolute; font-weight: 400; font-size: 0.68rem; color: var(--muted); }
+.div .axis b[style*="50%"] { transform: translateX(-50%); }
+/* Heatmap. */
+table.score td.cc { color: var(--ink); }
+table.score td small { display: block; font-size: 0.68rem; color: var(--ink-2); margin-top: 2px; }
+table.score td .none { color: var(--muted); }
+details.sect > summary { cursor: pointer; color: var(--muted); }
+details.sect > summary h2 { display: inline; }
+details.sect[open] > summary { margin-bottom: 6px; }
+details.sect > summary:focus-visible { outline: 2px solid var(--ticker); outline-offset: 3px; }
+details.fold { border-top: 1px solid var(--line); padding: 6px 0; }
+details.fold summary { cursor: pointer; color: var(--ink); font-size: 0.9rem; }
+footer { font-size: 0.78rem; color: var(--muted); margin-top: 18px; }
+footer a { color: var(--ink-2); }
+/* Print and Export PDF: light paper colours, coloured marks kept, no navigation, every
+   fold open, no row or camp box split across a page. */
+@media print {
+  @page { margin: 12mm; }
+  :root { --page: #fff; --surface: #fff; --ink: #111; --ink-2: #333; --muted: #666;
+    --line: #ccc; --wash: rgba(0,0,0,0.04); }
+  html, body { background: #fff; }
+  body { padding: 0; }
+  main { max-width: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .navs, nav.jump, div.weeks, button.pdf, .asof a.mail,
+  details > summary::marker { display: none; }
+  .camp, .tile, tr, .div .dr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tw { overflow: visible; }
+  a { color: inherit; }
+}
+/* One column of sources: the first column's scale goes, the last one's serves the lot. */
+@media (max-width: 700px) {
+  .div { grid-template-columns: minmax(0, 1fr); }
+  .div .dc:not(:last-child) .axis { display: none; }
+}
+@media (max-width: 600px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+  nav.jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  nav.jump::-webkit-scrollbar { display: none; }
+  nav.jump a.yr { margin-left: 0; }
+  .camps { columns: 1; }
+  /* Tables stack: each row a card, each cell its column's name then its value, so no
+     column is pushed off the side of a phone. */
+  .tw thead { display: none; }
+  .tw table, .tw tbody, .tw tr, .tw td { display: block; width: auto; }
+  .tw tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .tw td { border: 0; padding: 2px 0; }
+  .tw td[data-l]:not(.k)::before { content: attr(data-l); display: block; font-size: 0.68rem;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .tw td:empty { display: none; }
+  table.score td.cc[data-l]::before { color: var(--ink-2); font-weight: 600; }
+  /* The four camp cells sit two to a line, so an asset takes half the height. */
+  table.score td.cc { display: inline-block; width: calc(50% - 4px); box-sizing: border-box;
+    vertical-align: top; padding: 4px 6px; border-radius: 4px; margin: 2px 1px; }
+}
+
+.tl { width: 100%; min-width: 880px; height: auto; display: block; font-family: var(--sans); }
+.tlw { overflow-x: auto; }
+.tl .mon { fill: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.tl .theme { fill: var(--ink-2); font-size: 12px; font-weight: 600; }
+.tl .theme.dim { fill: var(--muted); font-weight: 400; }
+.tl .grid { stroke: var(--line); stroke-width: 1; }
+.tl .rule { stroke: var(--line); stroke-width: 1; }
+.tl .now { stroke: var(--ticker); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.tl .lab { font-size: 12px; fill: var(--ink); }
+.tl .lab.in { font-weight: 600; paint-order: stroke; stroke: rgba(13,16,19,.55); stroke-width: 2.5px; }
+.tl .lab.out { fill: var(--ink-2); }
+.tl .lead { font-size: 10px; fill: var(--ink); }
+.tl .lead.e { font-size: 13px; }
+.tl .flash { fill: var(--muted); opacity: .55; }
+.tlg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 8px; }
+.tlg i:first-child { margin-left: 0; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sample { border: 1px dashed #d9a441; color: #d9a441; border-radius: 6px; padding: 8px 12px;
+  font-size: 0.85rem; margin: 0 0 12px; }
+.years { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.85rem;
+  margin: 0 0 12px; }
+.years a { color: var(--ticker); text-decoration: none; }
+.years a:hover { text-decoration: underline; }
+.years b { color: var(--ink); }
+.years .sp { color: var(--muted); }
+.seen { white-space: nowrap; }
+.seen i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 3px;
+  background: var(--line); }
+.seen i.on { background: var(--ink-2); }
+</style></head><body><main><div class="navs"><nav class="sites" aria-label="Monitors"><a href="https://trend.bluemagicai.com/">Trend following</a><a href="https://allw.bluemagicai.com/" title="Risk parity">ALLW</a><a href="https://orr.bluemagicai.com/" title="Equity long/short">ORR</a><a href="https://roundhill.bluemagicai.com/" title="Roundhill fund books: DRAM, CHAT, LYTE, HUMN, MARS">Roundhill</a><span class="div" aria-hidden="true"></span><a href="https://sentiment.bluemagicai.com/" title="Investor sentiment: AAII, NAAIM, BofA FMS, Schwab STAX, Meisler poll">Sentiment</a><a href="https://internals.bluemagicai.com/" title="Market internals">Market</a><a href="https://etf.bluemagicai.com/" title="ETF flows and positioning">ETF</a><a href="https://consensus.bluemagicai.com/" title="What newsletters, media, YouTube and TV think this week" aria-current="page">Consensus<span class="new">New</span></a><a class="home" href="https://bluemagicai.com/">COT Analyzer &rarr;</a><button type="button" class="navhelp" popovertarget="nav-help" popovertargetaction="show" interestfor="nav-help" aria-label="What each page is">?</button><div id="nav-help" class="navtip" popover="hint"><dl><dt>Trend following</dt><dd>Managed futures funds: DBMF, AHLT, KMLM</dd><dt>ALLW</dt><dd>Risk parity</dd><dt>ORR</dt><dd>Equity long/short</dd><dt>Roundhill</dt><dd>Roundhill fund books: DRAM, CHAT, LYTE, HUMN, MARS</dd><dt>Sentiment</dt><dd>Investor sentiment: AAII, NAAIM, BofA FMS, Schwab STAX, Meisler poll</dd><dt>Market</dt><dd>Market internals</dd><dt>ETF</dt><dd>ETF flows and positioning</dd><dt>Consensus</dt><dd>What newsletters, media, YouTube and TV think this week</dd></dl></div></nav></div><script>(function(){var n=document.querySelector('nav.sites'),c=n&&n.querySelector('[aria-current]');if(!c){return;}n.scrollLeft+=c.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-c.offsetWidth)/2;})();(function(){var b=document.querySelector('nav.sites .navhelp'),t=b&&document.getElementById('nav-help');if(!t){return;}t.setAttribute('role','tooltip');b.setAttribute('aria-expanded','false');t.addEventListener('toggle',function(e){b.setAttribute('aria-expanded',String(e.newState==='open'));});t.addEventListener('beforetoggle',function(e){if(e.newState==='open'&&t.getAttribute('popover')==='hint'&&t.popover!=='hint'){t.popover='auto';}});})();</script><header class="top"><div><div class="eyebrow">Consensus · the stories that lasted</div><h1><span class="tk">2026</span> the year in consensus stories</h1></div><div class="asof"><b>2</b> weeks on file<br>through Dec 20</div></header><div class="years"><a href="./">&larr; This week's snapshot</a></div><section class="card"><h2>Stories that stuck</h2><p class="lede">A story is drawn once it has been told in 3 of 4 consecutive weeks; a single quiet week does not end it. 0 stories made it.</p><div class="tlw"><svg viewBox="0 0 1120 388" role="img" class="tl" aria-label="Timeline of the year's persisting consensus stories"><line x1="132.0" x2="132.0" y1="26" y2="388" class="grid"/><line x1="206.9" x2="206.9" y1="26" y2="388" class="grid"/><line x1="281.8" x2="281.8" y1="26" y2="388" class="grid"/><line x1="375.5" x2="375.5" y1="26" y2="388" class="grid"/><line x1="450.4" x2="450.4" y1="26" y2="388" class="grid"/><line x1="544.1" x2="544.1" y1="26" y2="388" class="grid"/><line x1="619.0" x2="619.0" y1="26" y2="388" class="grid"/><line x1="693.9" x2="693.9" y1="26" y2="388" class="grid"/><line x1="787.6" x2="787.6" y1="26" y2="388" class="grid"/><line x1="862.5" x2="862.5" y1="26" y2="388" class="grid"/><line x1="937.4" x2="937.4" y1="26" y2="388" class="grid"/><line x1="1031.1" x2="1031.1" y1="26" y2="388" class="grid"/><text x="135.0" y="18" class="mon">Jan</text><text x="209.9" y="18" class="mon">Feb</text><text x="284.8" y="18" class="mon">Mar</text><text x="378.5" y="18" class="mon">Apr</text><text x="453.4" y="18" class="mon">May</text><text x="547.1" y="18" class="mon">Jun</text><text x="622.0" y="18" class="mon">Jul</text><text x="696.9" y="18" class="mon">Aug</text><text x="790.6" y="18" class="mon">Sep</text><text x="865.5" y="18" class="mon">Oct</text><text x="940.4" y="18" class="mon">Nov</text><text x="1034.1" y="18" class="mon">Dec</text><text x="0" y="48" class="theme">Lead story</text><line x1="0" x2="1120" y1="89" y2="89" class="rule"/><text x="0" y="112" class="theme">Fed and rates</text><g><title>Hawkish Fed: Dec 16 to Dec 20, 2 weeks, peak 51% of voices (Dec 20)</title><rect x="1049.8" y="98" width="35.5" height="20" rx="4" fill="#e0705f" fill-opacity=".12" stroke="#e0705f" stroke-dasharray="3 3"/></g><text x="1043.8" y="112" text-anchor="end" class="lab out">🦅 Hawkish Fed · on watch</text><line x1="0" x2="1120" y1="123" y2="123" class="rule"/><text x="0" y="146" class="theme">Stocks and sectors</text><g><title>A flat year turning red: Dec 16 to Dec 20, 2 weeks, peak 48% of voices (Dec 16)</title><rect x="1049.8" y="132" width="35.5" height="20" rx="4" fill="#e0705f" fill-opacity=".12" stroke="#e0705f" stroke-dasharray="3 3"/></g><text x="1043.8" y="146" text-anchor="end" class="lab out">📉 A flat year turning red · on watch</text><line x1="0" x2="1120" y1="157" y2="157" class="rule"/><text x="0" y="180" class="theme">AI and tech</text><g><title>AI unwind: Dec 16 to Dec 20, 2 weeks, peak 51% of voices (Dec 20)</title><rect x="1049.8" y="166" width="35.5" height="20" rx="4" fill="#e0705f" fill-opacity=".12" stroke="#e0705f" stroke-dasharray="3 3"/></g><text x="1043.8" y="180" text-anchor="end" class="lab out">🤖 AI unwind · on watch</text><g><title>Cyber as the growth sleeve: Dec 16 to Dec 20, 2 weeks, peak 21% of voices (Dec 20)</title><rect x="1049.8" y="196" width="35.5" height="20" rx="4" fill="#5fb37a" fill-opacity=".12" stroke="#5fb37a" stroke-dasharray="3 3"/></g><text x="1043.8" y="210" text-anchor="end" class="lab out">🔐 Cyber as the growth sleeve · on watch</text><line x1="0" x2="1120" y1="221" y2="221" class="rule"/><text x="0" y="244" class="theme">Credit</text><g><title>Weakest credit cracks: Dec 16 to Dec 20, 2 weeks, peak 35% of voices (Dec 20)</title><rect x="1049.8" y="230" width="35.5" height="20" rx="4" fill="#e0705f" fill-opacity=".12" stroke="#e0705f" stroke-dasharray="3 3"/></g><text x="1043.8" y="244" text-anchor="end" class="lab out">🧨 Weakest credit cracks · on watch</text><line x1="0" x2="1120" y1="255" y2="255" class="rule"/><text x="0" y="278" class="theme">Dollar and FX</text><g><title>Strong dollar: Dec 16 to Dec 20, 2 weeks, peak 26% of voices (Dec 20)</title><rect x="1049.8" y="264" width="35.5" height="20" rx="4" fill="#d9a441" fill-opacity=".12" stroke="#d9a441" stroke-dasharray="3 3"/></g><text x="1043.8" y="278" text-anchor="end" class="lab out">💵 Strong dollar · on watch</text><line x1="0" x2="1120" y1="289" y2="289" class="rule"/><text x="0" y="312" class="theme">Gold and commodities</text><g><title>Own gold for later: Dec 16 to Dec 20, 2 weeks, peak 28% of voices (Dec 16)</title><rect x="1049.8" y="298" width="35.5" height="20" rx="4" fill="#5fb37a" fill-opacity=".12" stroke="#5fb37a" stroke-dasharray="3 3"/></g><text x="1043.8" y="312" text-anchor="end" class="lab out">🥇 Own gold for later · on watch</text><line x1="0" x2="1120" y1="323" y2="323" class="rule"/><text x="0" y="346" class="theme">Crypto</text><g><title>Bitcoin washout: Dec 16 to Dec 20, 2 weeks, peak 32% of voices (Dec 16)</title><rect x="1049.8" y="332" width="35.5" height="20" rx="4" fill="#d9a441" fill-opacity=".12" stroke="#d9a441" stroke-dasharray="3 3"/></g><text x="1043.8" y="346" text-anchor="end" class="lab out">🪙 Bitcoin washout · on watch</text><line x1="0" x2="1120" y1="357" y2="357" class="rule"/><text x="0" y="376" class="theme dim">Did not stick</text><line x1="1077.9" x2="1077.9" y1="86" y2="388" class="now"><title>Newest week</title></line></svg></div><p class="legend tlg"><i style="background:#5fb37a"></i>optimistic <i style="background:#e0705f"></i>fearful <i style="background:#d9a441"></i>contested · a darker week is a week when more of the voices told the story · &#9662; marks its peak · a faint week inside a bar is a quiet week the story came back from · dashed is on watch: here two weeks running, not yet a story · each grey dot is a story that came and went.</p></section><section class="card"><h2>In the running</h2><p class="lede">Told in the last 4 weeks, not on the timeline yet. Each box is a week, newest on the right.</p><div class="tw"><table><thead><tr><th>Story</th><th>Theme</th><th>Crowd mood</th><th>Last 4 weeks</th><th>Share of voices</th><th>Status</th><th>In a line</th></tr></thead><tbody><tr><td class="k">🤖 AI unwind</td><td>AI and tech</td><td style="color:#e0705f">Fearful</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">51%</td><td>On watch, 1 more week to stick</td><td>Nvidia bounced 12% in a day, but Micron&#x27;s outlook and AI debt keep the doubts alive</td></tr><tr><td class="k">🦅 Hawkish Fed</td><td>Fed and rates</td><td style="color:#e0705f">Fearful</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">51%</td><td>On watch, 1 more week to stick</td><td>A January hike is taken as given; the first voices call this peak hawkishness</td></tr><tr><td class="k">📉 A flat year turning red</td><td>Stocks and sectors</td><td style="color:#e0705f">Fearful</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">42%</td><td>On watch, 1 more week to stick</td><td>The Dow and Nasdaq erased their 2026 gains on Tuesday; bears expect lower lows after the bounce</td></tr><tr><td class="k">🧨 Weakest credit cracks</td><td>Credit</td><td style="color:#e0705f">Fearful</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">35%</td><td>On watch, 1 more week to stick</td><td>AI debt, private credit marks and CCC spreads; equities correct first and credit follows</td></tr><tr><td class="k">💵 Strong dollar</td><td>Dollar and FX</td><td style="color:#d9a441">Contested</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">26%</td><td>On watch, 1 more week to stick</td><td>Up eight weeks; the first peak-dollar calls arrived while the newsletters stay long</td></tr><tr><td class="k">🔐 Cyber as the growth sleeve</td><td>AI and tech</td><td style="color:#5fb37a">Optimistic</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">21%</td><td>On watch, 1 more week to stick</td><td>Called the contra-AI trade after a run of AI-driven breaches</td></tr><tr><td class="k">🪙 Bitcoin washout</td><td>Crypto</td><td style="color:#d9a441">Contested</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">19%</td><td>On watch, 1 more week to stick</td><td>Near $46K and almost halved in two months: the bulls are buying, the macro voices are not</td></tr><tr><td class="k">🥇 Own gold for later</td><td>Gold and commodities</td><td style="color:#5fb37a">Optimistic</td><td class="seen" title="2 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i></td><td class="num">19%</td><td>On watch, 1 more week to stick</td><td>Sold for liquidity now, owned for when the Fed turns; two bulls cooled to neutral</td></tr><tr><td class="k">🎅 Relief rally or dead cat bounce</td><td>Stocks and sectors</td><td style="color:#d9a441">Contested</td><td class="seen" title="1 of the last 4 weeks"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></td><td class="num">44%</td><td>New this week, 2 more weeks to stick</td><td>The S&amp;P rose 6% in three days; newsletters call it mechanical, TV and Wall Street guests buy it</td></tr><tr><td class="k">🏛️ Nvidia chip-smuggling hearing</td><td>Politics and policy</td><td style="color:#d9a441">Contested</td><td class="seen" title="1 of the last 4 weeks"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></td><td class="num">26%</td><td>New this week, 2 more weeks to stick</td><td>Lutnick&#x27;s testimony sent Nvidia up 12%, but subpoenas and a new regulatory era hang over the sector</td></tr><tr><td class="k">🛡️ Hide in defensives</td><td>Stocks and sectors</td><td style="color:#e0705f">Fearful</td><td class="seen" title="1 of the last 4 weeks"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></td><td class="num">18%</td><td>Fading</td><td>Staples, health care and utilities lead; a few call them overbought</td></tr></tbody></table></div></section><footer><p>Stories are named and counted by Claude from the week's sources: the share is how many of the voices read that week told the story. This page describes what others think; it is not advice.</p></footer></main><script>(function(){var i=new Image();i.src="https://bluemagicai.com/seen.gif?p=timeline&r="+encodeURIComponent(document.referrer);})();</script>
+<noscript><img src="https://bluemagicai.com/seen.gif?p=timeline" alt="" width="1" height="1"></noscript>
+<script>window.goatcounter={path:"/timeline"};</script>
+<script data-goatcounter="https://stats.bluemagicai.com/count" async src="https://stats.bluemagicai.com/count.js"></script>
+</body></html>
